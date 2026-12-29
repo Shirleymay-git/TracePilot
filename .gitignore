@@ -1,0 +1,28 @@
+﻿# Python virtual environments
+.venv/
+venv/
+../.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Test and coverage reports
+.coverage
+htmlcov/
+
+# Local databases
+tracepilot.db
+*.sqlite
+*.sqlite3
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

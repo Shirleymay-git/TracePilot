@@ -1,0 +1,5 @@
+2026-12-12 10:00:01 INFO Payment service started
+2026-12-12 10:00:03 ERROR Payment request failed for order 1042
+2026-12-12 10:00:04 INFO Retrying payment request
+2026-12-12 10:00:07 CRITICAL Database connection unavailable
+2026-12-12 10:00:09 WARNING Payment retry scheduled
