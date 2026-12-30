@@ -27,17 +27,24 @@ Python, FastAPI, Uvicorn, SQLite (`sqlite3`), pytest, FastAPI TestClient, HTTPX,
 TracePilot/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py        # HTTP endpoints and upload validation
-│   ├── parser.py      # Pure log-text parsing and extraction
-│   └── database.py    # SQLite schema and persistence functions
+│   ├── main.py             # HTTP endpoints and upload validation
+│   ├── parser.py           # Pure log-text parsing and extraction
+│   └── database.py         # SQLite schema and persistence functions
+├── samples/
+│   ├── checkout.log
+│   ├── empty.log
+│   ├── info_only.log
+│   ├── invalid_encoding.log
+│   └── not_a_log.csv
 ├── tests/
 │   ├── __init__.py
 │   └── test_tracepilot.py
-├── samples/
-│   └── checkout.log
-├── requirements.txt
 ├── .gitignore
-└── README.md
+├── README.md
+├── requirements.txt
+├── run_windows.bat
+└── TEST_REPORT.txt
+
 ```
 
 `main.py` calls `parser.py` to interpret the uploaded text and `database.py` to save/retrieve incidents. `database.py` uses Python's built-in `sqlite3`. Tests exercise parsing, database persistence, and API behavior.
@@ -154,23 +161,27 @@ python -m pytest -v
 
 Tests use a temporary SQLite database so test records do not pollute the development database.
 
-## GitHub publication
+## GitHub repository and updates
 
-1. Create a new empty GitHub repository named `TracePilot`.
-2. Ensure `.venv/` and `tracepilot.db` are not staged.
-3. From the project root:
+TracePilot is published in the existing public GitHub repository:
+
+https://github.com/Shirleymay-git/TracePilot
+
+The project is maintained on the `main` branch.
+To publish changes from the existing local repository, run these commands from the project root:
 
 ```powershell
-git init
-git add .
 git status
-git commit -m "Build TracePilot Level 1 log analysis API"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/TracePilot.git
-git push -u origin main
+git add README.md run_windows.bat
+git diff --cached
+git commit -m "Update TracePilot documentation and launcher"
+git push origin main
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username. Do not claim the project is publicly deployed; this setup is local.
+Review the staged changes before committing. If the launcher has not changed, stage only the files you actually intend to update.
+
+The local API is not the same as a publicly hosted deployment. TracePilot currently runs on the local machine unless it is separately deployed to a hosting service.
+
 
 ## Possible future improvements (not part of Level 1)
 

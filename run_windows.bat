@@ -1,11 +1,22 @@
+
 @echo off
 title TracePilot - Local API
 cd /d "%~dp0"
-set "PYTHON=%~dp0..\.venv\Scripts\python.exe"
+
+set "PYTHON=%~dp0.venv\Scripts\python.exe"
+
+if not exist "%PYTHON%" (
+    set "PYTHON=%~dp0..\.venv\Scripts\python.exe"
+)
 
 if not exist "%PYTHON%" (
     echo ERROR: TracePilot virtual environment was not found.
-    echo Expected location: %PYTHON%
+    echo.
+    echo Create it inside the project folder with:
+    echo py -m venv .venv
+    echo.
+    echo Then install the dependencies:
+    echo .venv\Scripts\python.exe -m pip install -r requirements.txt
     echo.
     pause
     exit /b 1
